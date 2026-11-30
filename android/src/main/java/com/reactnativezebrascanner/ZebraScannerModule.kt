@@ -6,7 +6,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import android.os.Bundle
-import android.provider.ContactsContract
 import com.facebook.react.bridge.*
 import com.facebook.react.modules.core.DeviceEventManagerModule
 
@@ -158,7 +157,7 @@ class ZebraScannerModule(reactContext: ReactApplicationContext) : ReactContextBa
     }
     isReceiverRegistered = false
     reactApplicationContext.sendBroadcast(Intent().apply {
-      setAction(ContactsContract.Intents.Insert.ACTION)
+      setAction(ZebraActions.DATA_WEDGE)
       putExtra(ZebraExtras.UNREGISTER_NOTIFICATION, Bundle().apply {
         putString(ZebraExtras.APPLICATION_NAME, reactApplicationContext.packageName)
         putString(ZebraExtras.NOTIFICATION_TYPE, ZebraExtras.SCANNER_STATUS)
